@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 
 const origin = process.env.QA_URL || "http://127.0.0.1:3100";
+const canonicalOrigin = process.env.EXPECTED_SITE_ORIGIN || "https://sparkleauto.vercel.app";
 const pages = ["", "/platform", "/film", "/subscription", "/faq", "/contact"];
 let count = 0;
 for (const locale of ["ar", "en"]) {
@@ -13,6 +14,7 @@ for (const locale of ["ar", "en"]) {
     assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, route);
     const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];
     assert.equal(new URL(canonical).pathname, route);
+    assert.equal(new URL(canonical).origin, canonicalOrigin, `${route}: canonical host`);
     assert.ok(!html.includes('class="price-card'), route);
     assert.ok(!html.includes("Management System in Egypt"), route);
     assert.ok(!html.includes("SPARKLE AUTO / ") && !html.includes("سباركل أوتو / "), `${route}: removed page label`);

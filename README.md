@@ -64,7 +64,13 @@ The form validates on both sides, retains values after an error and only shows r
 
 When a receiver is available, copy `.env.example` to `.env.local` and set `OPERATIONS_REVIEW_WEBHOOK_URL` to its HTTPS URL. The receiver must accept the whitelisted JSON and return success only after storing the lead. Redirects are refused, the request timeout is 10 seconds, and input is limited to 10 KB. The URL stays server-side. Agree access/retention/privacy terms and verify actual receipt before enabling live delivery. No new paid service, analytics or lead storage was added.
 
-`SITE_URL` can override the confirmed production origin. Without it, metadata and canonical links use `https://sparkle-auto-landing.vercel.app`.
+`SITE_URL` can override the confirmed production origin. Without it, metadata and canonical links use `https://sparkleauto.vercel.app`.
+
+On 11 December 2026, the owner selected `sparkleauto.vercel.app` as the public
+landing address. Its Production domain connection was moved from the former
+`sparkle-auto-landing-page-31bbe6f3` maintenance project to the active
+`sparkle-auto-landing` project. Continue releasing the current repository's `main`
+branch to that active project; the new address follows its production deployments.
 
 ## Current evidence
 

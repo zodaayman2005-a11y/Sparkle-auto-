@@ -4,7 +4,7 @@ import { pageUrl, websiteTitles, type WebsitePage } from "./website";
 
 /** Prefer an explicitly configured origin and fall back to the confirmed public site. */
 export function siteOrigin(): URL {
-  const fallback = new URL("https://sparkle-auto-landing.vercel.app");
+  const fallback = new URL("https://sparkleauto.vercel.app");
   if (!process.env.SITE_URL) return fallback;
   try {
     const url = new URL(process.env.SITE_URL);
